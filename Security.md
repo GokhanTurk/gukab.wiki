@@ -10,6 +10,14 @@ never written to `hosts.toml`, logs, or the terminal. Add them with `Ctrl+K`.
 > build is a new identity, so macOS re-verifies. It's a genuine protection, not a
 > bug.
 
+## SSH private keys
+
+When a host uses `identity_file`, gukab stores **only the file path** — never the
+key bytes. The key stays on disk where you keep it; the passphrase (if any) is read
+from the OS keychain at connect time and never written to config. On load, a key
+file readable by group/other triggers an OpenSSH-style warning (`chmod 600`
+recommended) but is not blocked, since the key never leaves your own disk.
+
 ## Host-key verification (trust-on-first-use)
 
 On first connect, a server's SSH host-key SHA-256 fingerprint is recorded in

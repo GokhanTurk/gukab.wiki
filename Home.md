@@ -18,6 +18,8 @@ and macOS (Apple Silicon + Intel).
 - **Host groups** — collapsible, per-group icons, indented members.
 - **Session automation** — keyboard macros (`Ctrl+A` picker) and regex `expect`
   rules that auto-answer prompts (e.g. enable passwords).
+- **Password or SSH-key auth** — point a host at a private key (`identity_file`);
+  only the path is stored, never the key.
 - **Credentials in the OS keychain** — never written to config files.
 - **Per-session logging** — every session transcript saved per host.
 
