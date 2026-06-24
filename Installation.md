@@ -55,6 +55,9 @@ gukab-update
 Or re-run the install one-liner (always fetches the latest). From-source installs
 update with `git pull && cargo install --path .`.
 
+> **macOS:** after each update, run `gukab --trust-keychain` once to stop the
+> keychain re-prompting for every host — see [Security](Security#keychain-prompts-macos).
+
 ## Version / help
 
 ```sh

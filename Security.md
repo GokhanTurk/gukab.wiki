@@ -5,10 +5,36 @@
 Passwords live **only** in the OS keychain (via the `keyring` crate). They are
 never written to `hosts.toml`, logs, or the terminal. Add them with `Ctrl+K`.
 
-> macOS re-prompts for keychain access after each update — that's expected.
-> "Always allow" is tied to the binary's code signature, and each new (unsigned)
-> build is a new identity, so macOS re-verifies. It's a genuine protection, not a
-> bug.
+### Keychain prompts (macOS)
+
+macOS ties "Always Allow" to the binary's code signature. An unsigned binary is
+identified by its content hash, which changes on every update — so the grant is
+invalidated and macOS re-prompts for **each host's** credential after an update.
+
+Run this **once after each update** to stop that:
+
+```sh
+gukab --trust-keychain
+```
+
+It gives the binary a stable, **per-machine self-signed code-signing identity**
+(`gukab-local-signing`) and signs it. Because the keychain then identifies the
+binary by that certificate instead of its hash, "Always Allow" stays valid across
+restarts and updates. Free — no Apple Developer ID.
+
+- The signing key is generated locally, lives only in your login keychain, and is
+  authorised for `codesign` only (not "all apps"); the temp key material is wiped
+  right after import.
+- Your **host secrets are untouched** — still one keychain entry each. This only
+  changes how the *binary* is identified.
+- After signing, the keychain prompts **once per distinct credential** (per
+  `credential_ref` / `send_credential`), **not per host** — click **Always Allow**
+  each time. Hosts that share a credential are covered by a single grant. Then
+  gukab stops asking, even across close/reopen and updates.
+- The first run may also ask to let `codesign` use the new signing key — click
+  **Always Allow** there too. After future updates, just re-run the command; no
+  further clicks needed.
+- Needs `/usr/bin/openssl`, `/usr/bin/codesign`, `security` — all stock on macOS.
 
 ## SSH private keys
 
