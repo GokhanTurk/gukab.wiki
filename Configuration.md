@@ -13,6 +13,10 @@ Copy-paste starting points:
 [`examples/hosts.toml`](https://github.com/GokhanTurk/gukab/blob/main/examples/hosts.toml)
 and [`examples/automations.toml`](https://github.com/GokhanTurk/gukab/blob/main/examples/automations.toml).
 
+> Global macros in `automations.toml` can also be managed in-app with the macro
+> manager (`Ctrl+G`). [Serial / console](Serial-Console) connections are ephemeral —
+> they are never written to config.
+
 ## `hosts.toml`
 
 ### Groups (optional)

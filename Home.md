@@ -1,14 +1,15 @@
 # gukab
 
-A terminal-only (TUI) SSH connection manager for network devices, built in Rust
-with `ratatui` + `russh` (pure-Rust SSH, no OpenSSL). Targets Arch Linux x86_64
-and macOS (Apple Silicon + Intel).
+A terminal-only (TUI) SSH **and serial/console** connection manager for network
+devices, built in Rust with `ratatui` + `russh` (pure-Rust SSH, no OpenSSL).
+Targets Arch Linux x86_64 and macOS (Apple Silicon + Intel).
 
 ## Contents
 
 - **[Installation](Installation)** — one-liner, manual download, from source, updating
 - **[Configuration](Configuration)** — `hosts.toml`, groups, credentials
-- **[Automations](Automations)** — macros, expect rules, on-connect
+- **[Automations](Automations)** — macros, expect rules, on-connect, in-app macro manager
+- **[Serial / Console](Serial-Console)** — connect to a device console over USB-serial
 - **[Keybindings](Keybindings)** — host list & in-session keys
 - **[Security](Security)** — credentials, host-key verification, file permissions
 
@@ -17,10 +18,14 @@ and macOS (Apple Silicon + Intel).
 - **Fuzzy host search** with relevance ranking — the closest match floats to the top.
 - **Host groups** — collapsible, per-group icons, indented members.
 - **Session automation** — keyboard macros (`Ctrl+A` picker) and regex `expect`
-  rules that auto-answer prompts (e.g. enable passwords).
+  rules that auto-answer prompts (e.g. enable passwords). Add/edit macros in-app with
+  the **macro manager** (`Ctrl+G`).
+- **Serial / console connections** — connect to a device console over a USB-serial
+  adapter (`Ctrl+L`): pick the device and baud, change baud live, with the same macros /
+  expects / logging as SSH. Nothing is saved.
 - **Password or SSH-key auth** — point a host at a private key (`identity_file`);
   only the path is stored, never the key.
 - **Credentials in the OS keychain** — never written to config files.
-- **Per-session logging** — every session transcript saved per host.
+- **Per-session logging** — every session transcript saved per host/device.
 
 Repository: <https://github.com/GokhanTurk/gukab>

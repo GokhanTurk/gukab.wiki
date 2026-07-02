@@ -12,6 +12,8 @@
 | `Ctrl+E` | Edit selected host |
 | `Ctrl+D` | Delete selected host (with confirmation) |
 | `Ctrl+K` | Add a keychain credential (ref + password) |
+| `Ctrl+G` | Macro manager (add / edit / delete global macros) |
+| `Ctrl+L` | Console (serial) connection form — also the **＋ Console connection…** row |
 | `Esc` | Quit |
 
 > Reordering is disabled while a search filter is active, since the list is then
@@ -26,8 +28,11 @@
 |-----|--------|
 | `Ctrl+A` | Open the fuzzy macro picker |
 | `Ctrl+A` `Ctrl+A` | Send a literal `Ctrl+A` to the remote |
+| `Ctrl+D` | (in the picker) disconnect the session |
 
 Inside the macro picker: type to filter, `↑↓` select, `Enter` run, `Esc` cancel.
+On a **serial console** the picker also pins a **baud rate** entry — select it to open
+the baud chooser (`↑↓` for a preset or type a custom rate, `Enter` applies live).
 
 ## CLI
 
@@ -36,3 +41,4 @@ Inside the macro picker: type to filter, `↑↓` select, `Enter` run, `Esc` can
 | `gukab` | Launch the host list |
 | `gukab -V` / `--version` | Print version |
 | `gukab -h` / `--help` | Print help |
+| `gukab --trust-keychain` | (macOS) sign the binary so the keychain stops re-prompting after updates |

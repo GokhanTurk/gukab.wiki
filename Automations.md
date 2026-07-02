@@ -6,6 +6,12 @@ Two mechanisms run on top of an SSH session: **macros** (manual, on demand) and
 Global automations live in `~/.config/gukab/automations.toml`; a host may also
 carry its own under `[[hosts.macros]]` / `[[hosts.expects]]`.
 
+> **In-app macro manager:** press **`Ctrl+G`** in the host list to list, add, edit,
+> and delete the global macros (including each macro's nested expect rules) without
+> hand-editing `automations.toml`. `send` is edited as a list of command lines; saves
+> are validated and written back to `automations.toml`. Per-host macros are still edited
+> in the TOML file.
+
 ## Macros
 
 A macro has a `key` (typed in the picker) and a `send` payload. Mid-session,
