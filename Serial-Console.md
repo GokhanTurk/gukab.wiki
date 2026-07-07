@@ -15,7 +15,7 @@ connection…`** row at the top and press `Enter`.
 
 | Field | Notes |
 |-------|-------|
-| **Device** | Auto-detected ports are cycled with `↑↓` (USB adapters listed first), `Ctrl+R` rescans, or type a path. Defaults to the first detected port, or `/dev/ttyUSB0` on Linux. Examples: `/dev/ttyUSB0` (Linux), `/dev/cu.usbserial-XXXX` (macOS). |
+| **Device** | Auto-detected ports are cycled with `↑↓` (USB adapters listed first), `Ctrl+R` rescans, or type a path. Defaults to the first detected port, or `/dev/ttyUSB0` on Linux / `COM1` on Windows. Examples: `/dev/ttyUSB0` (Linux), `/dev/cu.usbserial-XXXX` (macOS), `COM3` (Windows). |
 | **Baud** | `↑↓` cycles presets (9600 / 19200 / 38400 / 57600 / 115200), or type a custom rate. Default 9600. |
 | **Advanced** | Collapsed by default (`Enter` toggles). Exposes **data bits / parity / stop bits / flow control** — defaults are **8-N-1, no flow**, which fits virtually every network console cable, so you can just connect. |
 
@@ -30,7 +30,8 @@ host). The `Ctrl+A` picker also pins a **baud rate** entry: select it to open th
 chooser and change speed live (pick a preset with `↑↓` or type a custom rate) — handy
 because consoles are a baud-guessing game.
 
-Logs are written under `~/.config/gukab/log/<device>/`.
+Logs are written under `~/.config/gukab/log/<device>/`
+(Windows: `%APPDATA%\gukab\log\<device>\`).
 
 ## Permissions (Linux)
 
@@ -44,3 +45,6 @@ newgrp uucp                    # or apply it to the current shell only
 ```
 
 gukab itself never runs as root — your config stays under your user.
+
+On **Windows**, "access denied" on a `COMx` port usually means the port is already
+open in another program (another terminal, PuTTY) — close it and reconnect.

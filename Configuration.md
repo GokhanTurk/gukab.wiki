@@ -1,6 +1,6 @@
 # Configuration
 
-Config lives in `~/.config/gukab/`:
+Config lives in `~/.config/gukab/` (Windows: `%APPDATA%\gukab\`):
 
 | File | Purpose |
 |------|---------|

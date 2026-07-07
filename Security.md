@@ -2,7 +2,8 @@
 
 ## Credentials
 
-Passwords live **only** in the OS keychain (via the `keyring` crate). They are
+Passwords live **only** in the OS keychain (via the `keyring` crate) — the macOS
+Keychain, the Linux Secret Service, or the Windows Credential Manager. They are
 never written to `hosts.toml`, logs, or the terminal. Add them with `Ctrl+K`.
 
 ### Keychain prompts (macOS)
@@ -59,6 +60,9 @@ host's line from `~/.config/gukab/known_hosts` and reconnect.
 (`0600`), and log directories `0700`. Session logs can contain sensitive command
 output (e.g. `show running-config`) — review retention for your environment.
 Passwords typed at prompts are not captured (the remote does not echo them).
+
+The mode bits are Unix-only; on Windows the files inherit the `%APPDATA%` ACLs,
+which are per-user by default.
 
 ## Known advisory
 

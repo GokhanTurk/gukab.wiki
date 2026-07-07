@@ -2,7 +2,8 @@
 
 A terminal-only (TUI) SSH **and serial/console** connection manager for network
 devices, built in Rust with `ratatui` + `russh` (pure-Rust SSH, no OpenSSL).
-Targets Arch Linux x86_64 and macOS (Apple Silicon + Intel).
+Targets macOS (Apple Silicon + Intel), Arch Linux x86_64, and Windows 10/11
+(Windows Terminal).
 
 ## Contents
 
