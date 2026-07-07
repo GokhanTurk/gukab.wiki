@@ -35,9 +35,9 @@ and move the `gukab` binary onto your `PATH`:
 | Platform | Archive |
 |----------|---------|
 | Linux x86_64 (Arch) | `gukab-x86_64-unknown-linux-gnu.tar.xz` |
+| Windows x86_64 | `gukab-x86_64-pc-windows-msvc.zip` |
 | Apple Silicon Mac | `gukab-aarch64-apple-darwin.tar.xz` |
 | Intel Mac | `gukab-x86_64-apple-darwin.tar.xz` |
-| Windows x86_64 | `gukab-x86_64-pc-windows-msvc.zip` |
 
 ```sh
 tar xf gukab-*.tar.xz

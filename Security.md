@@ -2,8 +2,8 @@
 
 ## Credentials
 
-Passwords live **only** in the OS keychain (via the `keyring` crate) — the macOS
-Keychain, the Linux Secret Service, or the Windows Credential Manager. They are
+Passwords live **only** in the OS keychain (via the `keyring` crate) — the Linux
+Secret Service, the Windows Credential Manager, or the macOS Keychain. They are
 never written to `hosts.toml`, logs, or the terminal. Add them with `Ctrl+K`.
 
 ### Keychain prompts (macOS)

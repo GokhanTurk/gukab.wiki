@@ -15,7 +15,7 @@ connection…`** row at the top and press `Enter`.
 
 | Field | Notes |
 |-------|-------|
-| **Device** | Auto-detected ports are cycled with `↑↓` (USB adapters listed first), `Ctrl+R` rescans, or type a path. Defaults to the first detected port, or `/dev/ttyUSB0` on Linux / `COM1` on Windows. Examples: `/dev/ttyUSB0` (Linux), `/dev/cu.usbserial-XXXX` (macOS), `COM3` (Windows). |
+| **Device** | Auto-detected ports are cycled with `↑↓` (USB adapters listed first), `Ctrl+R` rescans, or type a path. Defaults to the first detected port, or `/dev/ttyUSB0` on Linux / `COM1` on Windows. Examples: `/dev/ttyUSB0` (Linux), `COM3` (Windows), `/dev/cu.usbserial-XXXX` (macOS). |
 | **Baud** | `↑↓` cycles presets (9600 / 19200 / 38400 / 57600 / 115200), or type a custom rate. Default 9600. |
 | **Advanced** | Collapsed by default (`Enter` toggles). Exposes **data bits / parity / stop bits / flow control** — defaults are **8-N-1, no flow**, which fits virtually every network console cable, so you can just connect. |
 
