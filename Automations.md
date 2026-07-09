@@ -42,13 +42,20 @@ end
 
 When `pattern` (a regex) appears in the session output, gukab auto-sends a
 response: either `send` (literal) or the keychain password named by
-`send_credential`. `once = true` fires at most once per session.
+`send_credential`.
+
+**Every rule fires at most once per arming** (since v1.8.0): after firing it
+disarms until the macro that owns it runs again — each run (`on_connect` or a
+manual `Ctrl+A` run) re-arms it for exactly one more firing. So a wrong
+auto-sent password is never retried into an account lockout, and a rule that
+already fired never answers an unrelated later prompt (e.g. the `Password:`
+asked while creating a user on the switch). The old `once` field is gone;
+configs that still contain it load fine (it is ignored).
 
 ```toml
 [[macros.expects]]
 pattern = "[Pp]assword:"
 send_credential = "enable"   # keychain entry; store with Ctrl+K
-once = false
 ```
 
 A rule must set exactly one of `send` / `send_credential`. Credentials are read
@@ -57,12 +64,13 @@ from the keychain at match time, never stored in config.
 ## on_connect & scoping
 
 A host's `on_connect = ["en"]` auto-runs those macros right after connecting, and
-**arms that macro's expect rules** for the session.
+**arms that macro's expect rules** (one firing each).
 
 - **Macros** (global or per-host) are always available for manual `Ctrl+A` use;
   they never auto-fire.
-- **A macro's `expects` arm only when that macro runs via `on_connect`.**
-- A host's own `[[hosts.expects]]` always apply.
+- **A macro's `expects` arm each time that macro runs** (via `on_connect` or
+  `Ctrl+A`), for at most one firing per rule per run.
+- A host's own `[[hosts.expects]]` are armed at connect (also one firing each).
 
 So the `en` macro can own the `[Pp]assword:` → enable-secret rule, and it only
 applies to hosts that actually run `en`; a plain in-band-login switch (no

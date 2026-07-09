@@ -6,8 +6,10 @@ Config lives in `~/.config/gukab/` (Windows: `%APPDATA%\gukab\`):
 |------|---------|
 | `hosts.toml` | Hosts and groups |
 | `automations.toml` | Reusable macros and expect rules (see [Automations](Automations)) |
+| `settings.toml` | App preferences — notes label / visibility (see [Notes](Notes)) |
 | `known_hosts` | Trusted SSH host-key fingerprints (see [Security](Security)) |
 | `log/<host>/<timestamp>.log` | Per-session transcripts |
+| `notes/` | Panel notes, one `.md` file per note (see [Notes](Notes)) |
 
 Copy-paste starting points:
 [`examples/hosts.toml`](https://github.com/GokhanTurk/gukab/blob/main/examples/hosts.toml)

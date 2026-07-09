@@ -14,6 +14,7 @@
 | `Ctrl+K` | Add a keychain credential (ref + password) |
 | `Ctrl+G` | Macro manager (add / edit / delete global macros) |
 | `Ctrl+L` | Console (serial) connection form — also the **＋ Console connection…** row |
+| `Ctrl+O` | Focus the notes panel (un-hides it if hidden — see [Notes](Notes)) |
 | `Esc` | Quit |
 
 > Reordering is disabled while a search filter is active, since the list is then
@@ -21,6 +22,20 @@
 >
 > `Shift+↑/↓` is the macOS-friendly alternative — there `Ctrl+↑/↓` is captured by
 > Mission Control / App Exposé before it reaches the terminal.
+
+## Notes panel (after `Ctrl+O`)
+
+| Key | Action |
+|-----|--------|
+| `↑` / `↓` | Select a note |
+| `Enter` | Quick preview (scroll with `↑↓`/`PgUp`/`PgDn`, `Esc` closes) |
+| `a` | Add a note (opens your editor) |
+| `e` | Edit the selected note in your editor |
+| `r` | Rename the selected note |
+| `d` | Delete the selected note (with confirmation) |
+| `l` | Change the section label |
+| `h` | Hide the section |
+| `Esc` | Back to the host list |
 
 ## In a session
 

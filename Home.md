@@ -11,6 +11,7 @@ Targets Arch Linux x86_64, Windows 10/11 (Windows Terminal), and macOS
 - **[Configuration](Configuration)** — `hosts.toml`, groups, credentials
 - **[Automations](Automations)** — macros, expect rules, on-connect, in-app macro manager
 - **[Serial / Console](Serial-Console)** — connect to a device console over USB-serial
+- **[Notes](Notes)** — quick `.md` notes in the right-hand panel
 - **[Keybindings](Keybindings)** — host list & in-session keys
 - **[Security](Security)** — credentials, host-key verification, file permissions
 
@@ -26,6 +27,9 @@ Targets Arch Linux x86_64, Windows 10/11 (Windows Terminal), and macOS
   expects / logging as SSH. Nothing is saved.
 - **Password or SSH-key auth** — point a host at a private key (`identity_file`);
   only the path is stored, never the key.
+- **Notes panel** — quick notes under the switch art (`Ctrl+O`): add, preview,
+  rename, delete; edited in your own editor. Plain `.md` files in
+  `~/.config/gukab/notes/`, so they're yours to grep and sync.
 - **Credentials in the OS keychain** — never written to config files.
 - **Per-session logging** — every session transcript saved per host/device.
 
