@@ -88,8 +88,17 @@ group = "Core"
 - **Passphrase-protected keys:** store the passphrase in the keychain with `Ctrl+K`
   and name it in `credential_ref`. The same field thus holds a password for password
   hosts or a passphrase for key hosts.
-- **Auth order:** public key (if `identity_file` is set) → password →
-  keyboard-interactive → none, each tried only if the previous failed.
+- **Auth order:** gukab authenticates the way the OpenSSH client does — it probes with
+  `none` first (this carries no credential, and is also the login for switches that
+  authenticate in-band over the shell), then tries **only the methods the device
+  advertises**, offering a credential exactly once: public key if `identity_file` is set
+  and the device offers `publickey`, otherwise a single password attempt via `password`,
+  or via `keyboard-interactive` for devices that advertise only that. The same password
+  is never re-sent by a second method, so a wrong credential costs the device's
+  login-attempt counter one failure rather than several. On a key host the keychain
+  secret is used **only** to unlock the key — it is never sent to the device as a login
+  password. When auth fails, gukab names the methods the device offered and the one it
+  tried.
 - **Formats:** OpenSSH, legacy PEM (PKCS#1 `BEGIN RSA PRIVATE KEY`), PKCS#8, and
   PuTTY `.ppk`. A key file readable by group/other triggers a non-blocking warning
   (`chmod 600` recommended).

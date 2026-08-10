@@ -26,7 +26,12 @@ Targets Arch Linux x86_64, Windows 10/11 (Windows Terminal), and macOS
   adapter (`Ctrl+L`): pick the device and baud, change baud live, with the same macros /
   expects / logging as SSH. Nothing is saved.
 - **Password or SSH-key auth** — point a host at a private key (`identity_file`);
-  only the path is stored, never the key.
+  only the path is stored, never the key. gukab uses only the auth methods a device
+  advertises and offers a credential once, so a wrong password can't walk a switch's
+  login-attempt counter into a lockout.
+- **Talks to old and new gear** — offers everything from post-quantum key exchange down
+  to the SHA-1/CBC fallbacks legacy switch stacks need (including the ECDH NIST curves
+  Aruba's Mocana stack requires).
 - **Notes panel** — quick notes under the switch art (`Ctrl+O`): add, preview,
   rename, delete; edited in your own editor. Plain `.md` files in
   `~/.config/gukab/notes/`, so they're yours to grep and sync.

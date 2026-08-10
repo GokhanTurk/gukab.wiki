@@ -36,8 +36,8 @@ Logs are written under `~/.config/gukab/log/<device>/`
 ## Permissions (Linux)
 
 Serial devices are group-owned, so a normal user may get **permission denied**. gukab
-prints the exact one-time fix, naming the device's real owning group (e.g. `uucp` on
-Arch, `dialout` on Debian/Ubuntu):
+shows the exact one-time fix in a popup over the host list, naming the device's real
+owning group (e.g. `uucp` on Arch, `dialout` on Debian/Ubuntu):
 
 ```sh
 sudo usermod -aG uucp $USER    # then log out and back in

@@ -17,6 +17,11 @@
 | `Ctrl+O` | Focus the notes panel (un-hides it if hidden — see [Notes](Notes)) |
 | `Esc` | Quit |
 
+> If a connection can't be established (wrong password, changed host key, a serial port
+> you lack permission on), gukab shows the reason in a popup over the list — `Esc` closes
+> it and you keep your selection and search filter. A session that ran and then ended
+> exits gukab, leaving its scrollback in your shell.
+>
 > Reordering is disabled while a search filter is active, since the list is then
 > ranked by relevance rather than stored order.
 >
