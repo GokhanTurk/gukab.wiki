@@ -14,8 +14,8 @@ Each note is a plain **`.md` file** in `~/.config/gukab/notes/`
 - The list is sorted **most recently modified first** and re-read every time you
   press `Ctrl+O` — so notes you create or edit **outside gukab** (any editor,
   synced folders, `grep`-able) show up too.
-- On Linux/macOS the directory is `0700` and files are `0600`, like the rest of
-  the config directory.
+- On Linux and macOS the directory is `0700` and files are `0600`, like the rest of
+  the config directory; on Windows they inherit the per-user `%APPDATA%` permissions.
 
 ## Keys (while the panel is focused)
 
@@ -37,9 +37,10 @@ The shortcut hints are always shown right under the section.
 
 Editing opens an **external editor** and returns to gukab when it closes:
 
-- **Linux / macOS:** `$VISUAL`, then `$EDITOR`, then the first of
-  `nano` / `vim` / `vi` found on `PATH`.
+- **Linux:** `$VISUAL`, then `$EDITOR`, then the first of `nano` / `vim` / `vi`
+  found on `PATH`.
 - **Windows:** Notepad (always present).
+- **macOS:** same as Linux — `$VISUAL`, `$EDITOR`, then `nano` / `vim` / `vi`.
 
 ## Section label & hiding
 

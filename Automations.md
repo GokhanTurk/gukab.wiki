@@ -1,7 +1,8 @@
 # Automations
 
-Two mechanisms run on top of an SSH session: **macros** (manual, on demand) and
-**expect rules** (auto-fire on output).
+Two mechanisms run on top of a session (SSH or serial): **macros** (manual, on demand)
+and **expect rules** (auto-fire on output). The same picker also **pastes saved
+passwords** on demand.
 
 Global automations live in `~/.config/gukab/automations.toml`; a host may also
 carry its own under `[[hosts.macros]]` / `[[hosts.expects]]`.
@@ -15,8 +16,10 @@ carry its own under `[[hosts.macros]]` / `[[hosts.expects]]`.
 ## Macros
 
 A macro has a `key` (typed in the picker) and a `send` payload. Mid-session,
-**`Ctrl+A`** opens the fuzzy macro picker (`Ctrl+A Ctrl+A` sends a literal
-`Ctrl+A`). Results are ranked by relevance, same as the host list.
+**`Ctrl+G`** opens the fuzzy macro picker (`Ctrl+G Ctrl+G` sends a literal
+`Ctrl+G`). Results are ranked by relevance, same as the host list. The key is
+configurable — `escape_key` in [`settings.toml`](Configuration#settingstoml); before
+v2.0.0 it was `Ctrl+A`.
 
 ```toml
 [[macros]]
@@ -46,7 +49,7 @@ response: either `send` (literal) or the keychain password named by
 
 **Every rule fires at most once per arming** (since v1.8.0): after firing it
 disarms until the macro that owns it runs again — each run (`on_connect` or a
-manual `Ctrl+A` run) re-arms it for exactly one more firing. So a wrong
+manual `Ctrl+G` run) re-arms it for exactly one more firing. So a wrong
 auto-sent password is never retried into an account lockout, and a rule that
 already fired never answers an unrelated later prompt (e.g. the `Password:`
 asked while creating a user on the switch). The old `once` field is gone;
@@ -66,12 +69,35 @@ from the keychain at match time, never stored in config.
 A host's `on_connect = ["en"]` auto-runs those macros right after connecting, and
 **arms that macro's expect rules** (one firing each).
 
-- **Macros** (global or per-host) are always available for manual `Ctrl+A` use;
+- **Macros** (global or per-host) are always available for manual `Ctrl+G` use;
   they never auto-fire.
 - **A macro's `expects` arm each time that macro runs** (via `on_connect` or
-  `Ctrl+A`), for at most one firing per rule per run.
+  `Ctrl+G`), for at most one firing per rule per run.
 - A host's own `[[hosts.expects]]` are armed at connect (also one firing each).
 
 So the `en` macro can own the `[Pp]assword:` → enable-secret rule, and it only
 applies to hosts that actually run `en`; a plain in-band-login switch (no
 `on_connect`) gets no auto-answers.
+
+## Pasting a password
+
+When `sudo` (or anything else) asks for a password mid-session, open the picker
+(`Ctrl+G`) and choose a `🔑` row:
+
+- **The connected host's own login password** is pinned at the top (password hosts
+  only — a key host's `credential_ref` is its key passphrase and is never offered).
+- **Every credential saved with `Ctrl+K`** follows. Only their *names* are stored, in
+  `automations.toml`:
+
+```toml
+[[credentials]]
+ref = "ubuntu24-sudo"   # keychain entry; Ctrl+K adds these automatically
+```
+
+Picking a row reads the secret from the keychain at that moment, types it **without**
+Enter, and wipes it from memory afterwards. If the current output line doesn't end in a
+password prompt (`password:`, `passphrase:`, `passcode:`, `parola:`, `şifre:` …), gukab
+asks `[y/N]` first — pasting into a shell would echo the secret onto the screen, the
+session log and the remote history. Expect rules never use these rows; nothing is sent
+unless you pick it.
+

@@ -5,8 +5,8 @@ Config lives in `~/.config/gukab/` (Windows: `%APPDATA%\gukab\`):
 | File | Purpose |
 |------|---------|
 | `hosts.toml` | Hosts and groups |
-| `automations.toml` | Reusable macros and expect rules (see [Automations](Automations)) |
-| `settings.toml` | App preferences — notes label / visibility (see [Notes](Notes)) |
+| `automations.toml` | Reusable macros, expect rules and the names of pasteable credentials (see [Automations](Automations)) |
+| `settings.toml` | App preferences — notes label / visibility, in-session picker key (see [`settings.toml`](#settingstoml)) |
 | `known_hosts` | Trusted SSH host-key fingerprints (see [Security](Security)) |
 | `log/<host>/<timestamp>.log` | Per-session transcripts, clean plain text (see [Session logs](#session-logs)) |
 | `notes/` | Panel notes, one `.md` file per note (see [Notes](Notes)) |
@@ -60,13 +60,33 @@ on_connect = ["en"]        # optional; macro keys to run right after connecting
 ## Credentials
 
 Passwords are **never** stored in `hosts.toml` — they live in the OS keychain.
-Add one in the TUI with **`Ctrl+K`** (reference + password), or from a shell:
+Add one in the TUI with **`Ctrl+K`** (reference + password; this also lists it for
+[pasting from the picker](Automations#pasting-a-password)), or from a shell. Every
+entry uses service `gukab` and the `credential_ref` as the account:
+
+**Linux** (Secret Service; `secret-tool` comes with `libsecret` on Arch, `libsecret-tools`
+on Debian/Ubuntu — it prompts for the password):
 
 ```sh
-security add-generic-password -s gukab -a <credential_ref> -w '<password>' -U   # macOS
+secret-tool store --label='keyring:<credential_ref>@gukab' service gukab username <credential_ref>
 ```
 
-`credential_ref` in a host ties it to the keychain entry of the same name.
+**Windows** (Credential Manager; the target name is `<credential_ref>.gukab`):
+
+```powershell
+cmdkey /generic:<credential_ref>.gukab /user:<credential_ref> /pass:<password>
+```
+
+**macOS** (Keychain):
+
+```sh
+security add-generic-password -s gukab -a <credential_ref> -w '<password>' -U
+```
+
+`credential_ref` in a host ties it to the keychain entry of the same name. Passwords
+typed on a command line can end up in your shell history — `Ctrl+K` avoids that, as
+does `secret-tool`'s prompt; with `cmdkey` / `security` you can clear the history
+entry afterwards.
 
 ## SSH key authentication
 
@@ -102,6 +122,26 @@ group = "Core"
 - **Formats:** OpenSSH, legacy PEM (PKCS#1 `BEGIN RSA PRIVATE KEY`), PKCS#8, and
   PuTTY `.ppk`. A key file readable by group/other triggers a non-blocking warning
   (`chmod 600` recommended).
+
+## `settings.toml`
+
+App preferences; every key is optional. `[notes]` is written by gukab when you rename or
+hide the notes section, `[session]` is edited by hand:
+
+```toml
+[notes]
+label = "Notes"        # section header in the right-hand panel (see Notes)
+hidden = false         # `h` hides it, Ctrl+O brings it back
+
+[session]
+escape_key = "ctrl-g"  # in-session picker key; default "ctrl-g"
+```
+
+`escape_key` takes `ctrl-` plus any letter or `]` `\` `^` `_`. Ctrl+C / D / H / I / J /
+M are refused with a clear message (they are interrupt, EOF, Backspace, Tab, line feed
+and Enter).
+Use `escape_key = "ctrl-a"` to keep the pre-2.0 key — but `Ctrl+A` is also
+beginning-of-line in bash/zsh and on switch CLIs. See [Keybindings](Keybindings#in-a-session).
 
 ## Session logs
 

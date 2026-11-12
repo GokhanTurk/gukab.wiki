@@ -11,7 +11,7 @@
 | `Ctrl+N` | Add host |
 | `Ctrl+E` | Edit selected host |
 | `Ctrl+D` | Delete selected host (with confirmation) |
-| `Ctrl+K` | Add a keychain credential (ref + password) |
+| `Ctrl+K` | Add a keychain credential (ref + password); also listed for pasting from the in-session picker |
 | `Ctrl+G` | Macro manager (add / edit / delete global macros) |
 | `Ctrl+L` | Console (serial) connection form — also the **＋ Console connection…** row |
 | `Ctrl+O` | Focus the notes panel (un-hides it if hidden — see [Notes](Notes)) |
@@ -46,13 +46,22 @@
 
 | Key | Action |
 |-----|--------|
-| `Ctrl+A` | Open the fuzzy macro picker |
-| `Ctrl+A` `Ctrl+A` | Send a literal `Ctrl+A` to the remote |
+| `Ctrl+G` | Open the fuzzy macro picker |
+| `Ctrl+G` `Ctrl+G` | Send a literal `Ctrl+G` to the remote |
 | `Ctrl+D` | (in the picker) disconnect the session |
 
-Inside the macro picker: type to filter, `↑↓` select, `Enter` run, `Esc` cancel.
-On a **serial console** the picker also pins a **baud rate** entry — select it to open
-the baud chooser (`↑↓` for a preset or type a custom rate, `Enter` applies live).
+Inside the macro picker: type to filter, `↑↓` select, `Enter` run, `Esc` cancel. A
+scrollbar and "↑ n more" / "↓ n more" counters show when the list is longer than the
+popup. `🔑` rows paste a saved password without Enter (see
+[Automations](Automations#pasting-a-password)). On a **serial console** the picker also
+pins a **baud rate** entry — select it to open the baud chooser (`↑↓` for a preset or
+type a custom rate, `Enter` applies live).
+
+The picker key is configurable — `escape_key` under `[session]` in
+[`settings.toml`](Configuration#settingstoml) (default `ctrl-g`; v1.x used `Ctrl+A`,
+which is also beginning-of-line in bash/zsh and on switch CLIs, and what many macOS
+terminals send for `Cmd+←`). Pressing the key again inside the open picker sends the
+key itself.
 
 ## CLI
 
@@ -61,4 +70,5 @@ the baud chooser (`↑↓` for a preset or type a custom rate, `Enter` applies l
 | `gukab` | Launch the host list |
 | `gukab -V` / `--version` | Print version |
 | `gukab -h` / `--help` | Print help |
-| `gukab --trust-keychain` | (macOS) sign the binary so the keychain stops re-prompting after updates |
+| `gukab --clean-log <PATH>` | Convert session logs from before v2.1.0 into readable `.clean.log` copies (a file or a folder) — see [Configuration](Configuration#session-logs) |
+| `gukab --trust-keychain` | (macOS only) sign the binary so the keychain stops re-prompting after updates; not needed on Linux or Windows |

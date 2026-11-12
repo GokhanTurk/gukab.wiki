@@ -24,16 +24,18 @@ connects; `Esc` cancels.
 
 ## In the session
 
-A console session has the **same features as SSH** — the `Ctrl+A` macro picker, expect
-rules, session logging, and colorized output. Only global macros apply (there is no
-host). The `Ctrl+A` picker also pins a **baud rate** entry: select it to open the baud
+A console session has the **same features as SSH** — the `Ctrl+G` macro picker, expect
+rules, password paste, session logging, and colorized output. Only global macros apply
+(there is no host). The `Ctrl+G` picker also pins a **baud rate** entry: select it to open the baud
 chooser and change speed live (pick a preset with `↑↓` or type a custom rate) — handy
 because consoles are a baud-guessing game.
 
 Logs are written under `~/.config/gukab/log/<device>/`
 (Windows: `%APPDATA%\gukab\log\<device>\`).
 
-## Permissions (Linux)
+## Permissions
+
+### Linux
 
 Serial devices are group-owned, so a normal user may get **permission denied**. gukab
 shows the exact one-time fix in a popup over the host list, naming the device's real
@@ -46,5 +48,16 @@ newgrp uucp                    # or apply it to the current shell only
 
 gukab itself never runs as root — your config stays under your user.
 
-On **Windows**, "access denied" on a `COMx` port usually means the port is already
-open in another program (another terminal, PuTTY) — close it and reconnect.
+### Windows
+
+"Access denied" on a `COMx` port usually means the port is already open in another
+program (another terminal, PuTTY) — close it and reconnect. The port number is shown in
+Device Manager → *Ports (COM & LPT)*; some adapters (CH340, PL2303, CP210x) need the
+vendor driver before a port appears.
+
+### macOS
+
+No group membership is needed — use the `/dev/cu.*` device (not `/dev/tty.*`, which
+waits for a carrier signal). A "busy" error means another program (`screen`, another
+terminal) holds the port. Like on Windows, CH340 / PL2303 / CP210x adapters may need the
+vendor driver before a `/dev/cu.*` device appears.
