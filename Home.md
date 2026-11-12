@@ -36,6 +36,9 @@ Targets Arch Linux x86_64, Windows 10/11 (Windows Terminal), and macOS
   rename, delete; edited in your own editor. Plain `.md` files in
   `~/.config/gukab/notes/`, so they're yours to grep and sync.
 - **Credentials in the OS keychain** — never written to config files.
-- **Per-session logging** — every session transcript saved per host/device.
+- **Per-session logging** — every session transcript saved per host/device as clean,
+  readable text: line edits resolved to the command actually run, no control codes,
+  per-command time / directory / exit headers on systemd 258+ servers. Older logs
+  convert with `gukab --clean-log` (see [Configuration](Configuration#session-logs)).
 
 Repository: <https://github.com/GokhanTurk/gukab>

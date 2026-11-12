@@ -8,7 +8,7 @@ Config lives in `~/.config/gukab/` (Windows: `%APPDATA%\gukab\`):
 | `automations.toml` | Reusable macros and expect rules (see [Automations](Automations)) |
 | `settings.toml` | App preferences — notes label / visibility (see [Notes](Notes)) |
 | `known_hosts` | Trusted SSH host-key fingerprints (see [Security](Security)) |
-| `log/<host>/<timestamp>.log` | Per-session transcripts |
+| `log/<host>/<timestamp>.log` | Per-session transcripts, clean plain text (see [Session logs](#session-logs)) |
 | `notes/` | Panel notes, one `.md` file per note (see [Notes](Notes)) |
 
 Copy-paste starting points:
@@ -102,3 +102,50 @@ group = "Core"
 - **Formats:** OpenSSH, legacy PEM (PKCS#1 `BEGIN RSA PRIVATE KEY`), PKCS#8, and
   PuTTY `.ppk`. A key file readable by group/other triggers a non-blocking warning
   (`chmod 600` recommended).
+
+## Session logs
+
+Every session (SSH and serial) is logged to `log/<host>/<YYYY-MM-DD_HH-MM-SS>.log`
+(Windows: `%APPDATA%\gukab\log\<host>\`). Since **v2.1.0** the log is clean, readable
+plain text — what you saw on screen, without the terminal's control codes:
+
+- **No escape codes** — colors, window titles, bracketed-paste toggles and similar
+  terminal sequences are dropped.
+- **Commands as actually run** — line editing is resolved: a typo fixed with Backspace,
+  a command recalled with ↑ and changed, `sudo ` added in front with Home, or a path
+  finished with Tab is logged in its final form.
+- **Full-screen programs** (nano, vim, less, htop …) become one line:
+  `[full-screen program 14:32:05 – 14:35:40]`. The command that opened them is on the
+  line above; what was done inside them is not logged.
+- **Pager prompts** such as Cisco's `--More--` are removed.
+- **Per-command headers** — on servers whose shell emits systemd's `OSC 3008` context
+  markers (systemd 258+, e.g. Ubuntu 26.04), each command gets a time + working-directory
+  header, and a failed command an exit line:
+
+  ```
+  ── 14:51:10  /opt/docker ──
+  user@server:/opt/docker$ rm forgejo -r
+  rm: cannot remove 'forgejo': Permission denied
+  [exit 1]
+  ```
+
+  On other systems (older distros, network devices) the log is the same, just without
+  these headers.
+
+gukab logs what the remote echoes back, not your keystrokes — Tab completion and
+history happen on the server, so the echo is the command as really executed. One
+known limit: editing a command longer than the terminal width may log that line
+incompletely.
+
+### Converting older logs
+
+Logs written before v2.1.0 are raw terminal streams. Convert them with:
+
+```bash
+gukab --clean-log ~/.config/gukab/log            # every .log under the folder
+gukab --clean-log ~/.config/gukab/log/<host>/<file>.log
+```
+
+Each log gets a readable `<name>.clean.log` copy next to it; the originals are not
+changed, and logs that are already clean are skipped. Converted logs have no real
+times, so their headers show only the directory.
